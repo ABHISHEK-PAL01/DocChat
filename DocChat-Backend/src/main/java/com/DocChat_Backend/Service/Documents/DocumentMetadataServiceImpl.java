@@ -12,6 +12,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 
@@ -40,6 +41,7 @@ public class DocumentMetadataServiceImpl implements DocumentMetadataService {
                .contentType(contentType)
                .status(DocumentStatus.UPLOADING)
                .fileSize(file.getSize())
+               .createdAt(LocalDateTime.now())
                .build();
 
        //Save the document Metadata

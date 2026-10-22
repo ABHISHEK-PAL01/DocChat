@@ -22,7 +22,7 @@ public class AppProperties {
     @AllArgsConstructor
     @NoArgsConstructor
     public static class RagProperties{
-    private int chunkSize = 700;
+    private int chunkSize = 200;
     private int minChunkSizeChars=350;
     private int minChunkLengthToEmbed=5;
     private int maxNumChunks=10000;
