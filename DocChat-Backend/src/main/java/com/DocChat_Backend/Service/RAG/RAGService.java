@@ -13,4 +13,5 @@ public interface RAGService {
     public SearchResultDto searchSimilarChunks(SearchRequestDto request);
     public ChatResponseDto askQuestion(ChatRequestDto request);
     public Flux<String> streamQuestionAnswer(ChatRequestDto requestDto);
+    
 }

@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-border: rgba(0, 0, 0, 0.08);
+    --color-accent: #0ea5e9;
+    --color-text: #0f172a;
+    --color-text-muted: #64748b;
+    color-scheme: light;
+  }
+
+  .dark {
+    --color-bg: #030712;
+    --color-surface: #0d1117;
+    --color-border: rgba(255, 255, 255, 0.07);
+    --color-accent: #38bdf8;
+    --color-text: #f1f5f9;
+    --color-text-muted: #64748b;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-[#030712] dark:text-slate-100 antialiased font-sans;
+    overflow: hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.5);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 165, 233, 0.6);
+}
+
+/* ============================================
+   GLASS MORPHISM SYSTEM
+   ============================================ */
+.glass-panel {
+  @apply bg-white/90 dark:bg-[#0d1117]/90 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.07] shadow-sm;
+}
+.glass-card {
+  @apply bg-white dark:bg-[#0d1424] border border-black/[0.07] dark:border-white/[0.07] shadow-card;
+}
+.glass-modal {
+  @apply bg-white dark:bg-[#0d1424] border border-black/[0.08] dark:border-white/[0.1] shadow-modal dark:shadow-modal-dark backdrop-blur-xl;
+}
+.glass-input {
+  @apply bg-white dark:bg-[#0a1120] border border-black/[0.1] dark:border-white/[0.1] focus:border-sky-500 dark:focus:border-sky-500/70 focus:ring-4 focus:ring-sky-500/10 dark:focus:ring-sky-500/10;
+}
+
+/* ============================================
+   PREMIUM GRADIENT BORDERS
+   ============================================ */
+.gradient-border {
+  position: relative;
+  border-radius: inherit;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.5), rgba(99, 102, 241, 0.3) 50%, transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gradient-border:hover::before {
+  opacity: 1;
+}
+
+/* ============================================
+   SHIMMER LOADING EFFECT
+   ============================================ */
+.shimmer-loading {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+/* ============================================
+   GLOW EFFECTS
+   ============================================ */
+.glow-sky {
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.35), 0 0 60px rgba(14, 165, 233, 0.1);
+}
+.glow-indigo {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.35), 0 0 60px rgba(99, 102, 241, 0.1);
+}
+.text-gradient {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-gradient-dark {
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   INTERACTIVE CARDS
+   ============================================ */
+.interactive-card {
+  @apply rounded-2xl border transition-all duration-200 cursor-pointer;
+  transform: translateY(0);
+}
+.interactive-card:hover {
+  transform: translateY(-2px);
+}
+.interactive-card:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+/* ============================================
+   CODE BLOCK STYLING
+   ============================================ */
+pre {
+  tab-size: 2;
+}
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+}
+
+/* ============================================
+   FOCUS RING SYSTEM
+   ============================================ */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:ring-offset-2 focus:ring-offset-transparent;
+}
+
+/* ============================================
+   BADGE PULSE ANIMATION
+   ============================================ */
+.status-dot-live {
+  position: relative;
+}
+.status-dot-live::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.4);
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   PROGRESS BAR SHIMMER
+   ============================================ */
+.progress-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.progress-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+  animation: shimmer 1.5s linear infinite;
+  background-size: 200% 100%;
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ============================================
+   DROPDOWN ANIMATIONS
+   ============================================ */
+.dropdown-menu {
+  animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top center;
+}
+@keyframes slideDown {
+  from { transform: translateY(-8px) scaleY(0.95); opacity: 0; }
+  to { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+
+/* ============================================
+   MESSAGE ANIMATIONS
+   ============================================ */
+.message-enter {
+  animation: messageSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes messageSlideUp {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ============================================
+   BACKGROUND PATTERN (subtle dots for chat area)
+   ============================================ */
+.bg-dot-pattern {
+  background-image: radial-gradient(circle, rgba(148,163,184,0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.dark .bg-dot-pattern {
+  background-image: radial-gradient(circle, rgba(51,65,85,0.3) 1px, transparent 1px);
+}

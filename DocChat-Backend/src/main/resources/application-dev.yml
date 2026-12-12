@@ -78,3 +78,8 @@ app:
     allowed-origins: "*"
     allowed-methods: GET,POST,PUT,DELETE,OPTIONS
     allowed-headers: "*"
+
+# JWT CONFIGURATION
+jwt:
+  secret:${JWT_SECRET: V0h4cG5nY0x6R2JtN2R5cE5xVjR5a0ZzQW1YdFh6cG9LSm5NcWZ2}
+  expiration: 3600000
