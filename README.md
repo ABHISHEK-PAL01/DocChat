@@ -27,11 +27,11 @@ The application uses **Retrieval-Augmented Generation (RAG)**. Document text is 
 
 ### Document workspace — dark theme
 
-![DocChat document workspace](docs/images/docchat-home-dark.webp)
+![DocChat document workspace](DocChat/docchat-github-readme/docs/images/docchat-home-dark.webp)
 
 ### AI chat response — light theme
 
-![DocChat AI chat response](docs/images/docchat-chat-light.webp)
+![DocChat AI chat response](DocChat/docchat-github-readme/docs/images/docchat-chat-light.webp)
 
 ## ✨ Features
 
